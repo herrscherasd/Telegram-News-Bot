@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  bot:
+    build: ../../Downloads
+    restart: unless-stopped
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - DB_PATH=/data/news.db
+    volumes:
+      - bot_data:/data
+
+volumes:
+  bot_data:
